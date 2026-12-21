@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Controle Financeiro Pessoal</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="header-brand">
+          <h1 class="app-title">Controle Financeiro Pessoal</h1>
+          <p class="app-subtitle">Acompanhe suas receitas, despesas e saldo localmente</p>
+        </div>
+
+        <div class="month-filter">
+          <label for="month-picker" class="month-filter-label">Período</label>
+          <input
+            type="month"
+            id="month-picker"
+            name="month"
+            class="form-control month-input tabular-nums"
+            aria-label="Filtrar por mês e ano"
+          />
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="summary-section" aria-label="Resumo financeiro">
+          <article class="summary-card card-total">
+            <span class="summary-label">Saldo Total</span>
+            <strong id="total-balance" class="summary-value tabular-nums">R$&nbsp;0,00</strong>
+            <span class="summary-meta">Acumulado geral</span>
+          </article>
+
+          <article class="summary-card card-income">
+            <span class="summary-label">Receitas do Mês</span>
+            <strong id="monthly-income" class="summary-value value-income tabular-nums">R$&nbsp;0,00</strong>
+            <span id="monthly-income-label" class="summary-meta">Mês selecionado</span>
+          </article>
+
+          <article class="summary-card card-expense">
+            <span class="summary-label">Despesas do Mês</span>
+            <strong id="monthly-expense" class="summary-value value-expense tabular-nums">R$&nbsp;0,00</strong>
+            <span id="monthly-expense-label" class="summary-meta">Mês selecionado</span>
+          </article>
+
+          <article class="summary-card card-month-balance">
+            <span class="summary-label">Saldo do Mês</span>
+            <strong id="monthly-balance" class="summary-value tabular-nums">R$&nbsp;0,00</strong>
+            <span id="monthly-balance-label" class="summary-meta">Receitas menos despesas</span>
+          </article>
+        </section>
+
+        <div class="workspace-grid">
+          <section class="panel form-panel" aria-labelledby="form-heading">
+            <div class="panel-header">
+              <h2 id="form-heading" class="panel-title">Nova Transação</h2>
+              <p class="panel-subtitle">Adicione uma receita ou despesa</p>
+            </div>
+
+            <form id="transaction-form" class="transaction-form" novalidate>
+              <fieldset class="type-fieldset">
+                <legend class="form-label">Tipo</legend>
+                <div class="type-toggle">
+                  <label class="type-option">
+                    <input
+                      type="radio"
+                      name="type"
+                      id="type-income"
+                      value="income"
+                      checked
+                    />
+                    <span class="type-pill type-pill-income">Receita</span>
+                  </label>
+                  <label class="type-option">
+                    <input
+                      type="radio"
+                      name="type"
+                      id="type-expense"
+                      value="expense"
+                    />
+                    <span class="type-pill type-pill-expense">Despesa</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="form-group">
+                <label for="description" class="form-label">Descrição</label>
+                <input
+                  type="text"
+                  id="description"
+                  name="description"
+                  class="form-control"
+                  maxlength="80"
+                  placeholder="Ex.: Salário, Supermercado, Aluguel"
+                  autocomplete="off"
+                  required
+                />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="amount" class="form-label">Valor (R$)</label>
+                  <input
+                    type="number"
+                    id="amount"
+                    name="amount"
+                    class="form-control tabular-nums"
+                    step="0.01"
+                    min="0.01"
+                    inputmode="decimal"
+                    placeholder="0,00"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="date" class="form-label">Data</label>
+                  <input
+                    type="date"
+                    id="date"
+                    name="date"
+                    class="form-control tabular-nums"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="category" class="form-label">Categoria</label>
+                <select
+                  id="category"
+                  name="category"
+                  class="form-control"
+                  required
+                ></select>
+              </div>
+
+              <div
+                id="form-feedback"
+                class="form-feedback"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></div>
+
+              <button type="submit" class="btn-primary">
+                Adicionar Transação
+              </button>
+            </form>
+          </section>
+
+          <section class="panel history-panel" aria-labelledby="history-heading">
+            <div class="panel-header history-header">
+              <div>
+                <h2 id="history-heading" class="panel-title">Histórico de Transações</h2>
+                <p id="history-period" class="panel-subtitle">Lançamentos do mês selecionado</p>
+              </div>
+              <span id="history-count" class="history-count tabular-nums">0 itens</span>
+            </div>
+
+            <div id="empty-state" class="empty-state" hidden>
+              <div class="empty-icon" aria-hidden="true">R$</div>
+              <p class="empty-title">Nenhuma transação neste mês</p>
+              <p class="empty-description">
+                Cadastre uma receita ou despesa no formulário ao lado para acompanhar seu fluxo financeiro.
+              </p>
+            </div>
+
+            <ul id="transaction-list" class="transaction-list" aria-label="Lista de transações do mês"></ul>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
