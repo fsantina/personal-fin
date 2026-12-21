@@ -52,4 +52,4 @@ personal-fin/
 
 ---
 
-Projeto desenvolvido como exercício prático no curso **Harness Engineering**.
+Projeto desenvolvido como exercício prático no curso **[Harness Engineering](https://fabiosantina.com.br/)**.
